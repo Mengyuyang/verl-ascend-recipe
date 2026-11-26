@@ -1,0 +1,51 @@
+{
+  "baseline_errors": [
+    "Unsupported parameter name: decoder.layers.3.self_attention.q_layernorm.weight",
+    "Unsupported parameter name: decoder.layers.3.self_attention.k_layernorm.weight"
+  ],
+  "candidate_qk_names_passed": 2,
+  "community_converter_qk_names_passed": 2,
+  "bad_kv_replica": "replicated KV mismatch on rank 1, group 0",
+  "layout_checks": [
+    {
+      "tp": 1,
+      "kind": "bias",
+      "exact": true
+    },
+    {
+      "tp": 2,
+      "kind": "bias",
+      "exact": true
+    },
+    {
+      "tp": 4,
+      "kind": "bias",
+      "exact": true
+    },
+    {
+      "tp": 8,
+      "kind": "bias",
+      "exact": true
+    },
+    {
+      "tp": 1,
+      "kind": "weight",
+      "exact": true
+    },
+    {
+      "tp": 2,
+      "kind": "weight",
+      "exact": true
+    },
+    {
+      "tp": 4,
+      "kind": "weight",
+      "exact": true
+    },
+    {
+      "tp": 8,
+      "kind": "weight",
+      "exact": true
+    }
+  ]
+}

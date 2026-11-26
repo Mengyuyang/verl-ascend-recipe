@@ -1,0 +1,105 @@
+{
+  "scope": "controlled CPU fixtures",
+  "cases": [
+    {
+      "case": "qkv",
+      "phase": "before",
+      "passed": false,
+      "error": "QKV row 512: expected HF row id 4096, got 512"
+    },
+    {
+      "case": "qkv",
+      "phase": "after",
+      "passed": true,
+      "result": {
+        "rows": 6144,
+        "exact_tp_slices": 4
+      }
+    },
+    {
+      "case": "norm",
+      "phase": "before",
+      "passed": false,
+      "error": "NotImplementedError: no Q/K RMSNorm implementation registered for npu"
+    },
+    {
+      "case": "norm",
+      "phase": "after",
+      "passed": true,
+      "result": {
+        "quantities": 12,
+        "max_abs_error": 0.0,
+        "dtype": "float32"
+      }
+    },
+    {
+      "case": "rope",
+      "phase": "before",
+      "passed": false,
+      "error": "provider.mscale_all_dim: expected 0.0, got 1.0"
+    },
+    {
+      "case": "rope",
+      "phase": "after",
+      "passed": true,
+      "result": {
+        "config_cases": 4,
+        "explicit_zero": 0.0
+      }
+    },
+    {
+      "case": "cache",
+      "phase": "before",
+      "passed": false,
+      "error": "decode position: expected 3, got 5 (padded width 5)"
+    },
+    {
+      "case": "cache",
+      "phase": "after",
+      "passed": true,
+      "result": {
+        "positions": [
+          3,
+          4,
+          5,
+          5,
+          6,
+          7
+        ],
+        "block_size": 4
+      }
+    },
+    {
+      "case": "grpo",
+      "phase": "before",
+      "passed": false,
+      "error": "GRPO step: active_groups=0, grad_norm=0, changed_parameters=0"
+    },
+    {
+      "case": "grpo",
+      "phase": "after",
+      "passed": true,
+      "result": {
+        "active_groups": 2,
+        "grad_norm": 0.7071053385734558,
+        "changed_parameters": 2
+      }
+    },
+    {
+      "case": "sync",
+      "phase": "before",
+      "passed": false,
+      "error": "rollout[1]: published v1, max_logp_error=0.477953"
+    },
+    {
+      "case": "sync",
+      "phase": "after",
+      "passed": true,
+      "result": {
+        "replicas": 2,
+        "published_version": 1,
+        "max_logp_error": 0.0
+      }
+    }
+  ]
+}

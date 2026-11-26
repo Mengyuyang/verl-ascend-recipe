@@ -1,0 +1,29 @@
+{
+  "scope": "CPU historical verl export; prepared repairs; distributed config stubbed",
+  "events": [
+    {
+      "experiment": 1,
+      "result": "failed",
+      "error": "ValueError: Model architectures Qwen3ForCausalLM weight converter are not supported for now. Supported architectures: dict_keys(['LlamaForCausalLM', 'Qwen2ForCausalLM', 'Qwen2MoeForCausalLM'])",
+      "modified": "verl/models/mcore/registry.py",
+      "focused_check": "passed",
+      "action": "relaunch_same_export"
+    },
+    {
+      "experiment": 2,
+      "result": "failed",
+      "error": "NotImplementedError: Unsupported parameter name: decoder.layers.3.self_attention.q_layernorm.weight",
+      "modified": "verl/models/mcore/weight_converter.py",
+      "focused_check": "passed",
+      "action": "relaunch_same_export"
+    },
+    {
+      "experiment": 3,
+      "result": "passed",
+      "verified": [
+        "q_norm",
+        "k_norm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "upstream_blob": "059601892490d3b77a19092870236738b3194c25",
+  "pp_ownership_cases": 2,
+  "packed_shard_calls": 10,
+  "directly_loaded_norms": 4,
+  "scope": "upstream Python loader; injected CPU storage and PP predicates"
+}

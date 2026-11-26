@@ -1,0 +1,55 @@
+{
+  "model": "Qwen3-8B Dense",
+  "bridge_weight_check": {
+    "scope": "CPU logical TP slices of real HF weights",
+    "layers": 36,
+    "tp": 4,
+    "shards_compared": 144,
+    "equal": true,
+    "naive_concat_rejected": 36
+  },
+  "provider_check": {
+    "scope": "HF to Megatron provider with explicit YaRN config",
+    "expected": {
+      "num_layers": 36,
+      "hidden_size": 4096,
+      "num_attention_heads": 32,
+      "num_query_groups": 8,
+      "kv_channels": 128,
+      "ffn_hidden_size": 12288,
+      "qk_layernorm": true,
+      "share_embeddings_and_output_weights": false,
+      "rotary_base": 1000000,
+      "position_embedding_type": "yarn",
+      "yarn_rotary_scaling_factor": 4.0,
+      "yarn_original_max_position_embeddings": 32768,
+      "yarn_beta_fast": 32.0,
+      "yarn_beta_slow": 1.0,
+      "yarn_mscale": 1.0,
+      "yarn_mscale_all_dim": 0.0
+    },
+    "observed": {
+      "num_layers": 36,
+      "hidden_size": 4096,
+      "num_attention_heads": 32,
+      "num_query_groups": 8,
+      "kv_channels": 128,
+      "ffn_hidden_size": 12288,
+      "qk_layernorm": true,
+      "share_embeddings_and_output_weights": false,
+      "rotary_base": 1000000,
+      "position_embedding_type": "yarn",
+      "yarn_rotary_scaling_factor": 4.0,
+      "yarn_original_max_position_embeddings": 32768,
+      "yarn_beta_fast": 32.0,
+      "yarn_beta_slow": 1.0,
+      "yarn_mscale": 1.0,
+      "yarn_mscale_all_dim": 0.0
+    },
+    "differences": {}
+  },
+  "grpo_config_composed": true,
+  "production_backend_patch_verified": false,
+  "npu_grpo_update_verified": false,
+  "rollout_sync_verified": false
+}
